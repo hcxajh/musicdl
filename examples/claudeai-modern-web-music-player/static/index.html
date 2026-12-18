@@ -7,21 +7,77 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FFB46B'/%3E%3Cstop offset='1' stop-color='%23FF6B9D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%2314121b'/%3E%3Crect x='6' y='14' width='4' height='12' rx='2' fill='url(%23g)'/%3E%3Crect x='14' y='6' width='4' height='20' rx='2' fill='url(%23g)'/%3E%3Crect x='22' y='11' width='4' height='15' rx='2' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 <div class="grain"></div>
+<div class="nav-backdrop" id="navBackdrop"></div>
 
-<header class="topbar">
-  <div class="brand">
+<!-- Left sidebar (QQ-music desktop style) -->
+<nav class="sidebar" id="sidebar" aria-label="导航">
+  <button type="button" class="brand" id="brandHome" title="回到发现音乐">
     <div class="brand-mark" id="brandMark">
       <span></span><span></span><span></span><span></span><span></span>
     </div>
     <div class="brand-text">
       <h1>声轨</h1>
-      <p>Soundtrack · powered by musicdl</p>
+      <p>Soundtrack</p>
+    </div>
+  </button>
+
+  <div class="nav-scroll">
+    <div class="nav-group">
+      <div class="nav-label">在线音乐</div>
+      <button type="button" class="nav-item active" data-view="search" id="navSearch">
+        <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.9"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <span class="nav-title">发现音乐</span>
+      </button>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-label">我的音乐</div>
+      <button type="button" class="nav-item" data-view="library" id="navLibrary">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="11" cy="15.5" r="1.7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.7 15.5V10l3-.9v4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="nav-title">本地音乐</span>
+        <span class="nav-count" id="libCount"></span>
+      </button>
+      <button type="button" class="nav-item" data-view="liked" id="navLiked">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 20.4l-1.35-1.23C5.4 14.36 2 11.28 2 7.5 2 4.42 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.42 22 7.5c0 3.78-3.4 6.86-8.65 11.68L12 20.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span class="nav-title">我喜欢</span>
+        <span class="nav-count" id="likedCount">0</span>
+      </button>
+    </div>
+
+    <div class="nav-group nav-playlists">
+      <div class="nav-label-row">
+        <span class="nav-label">创建的歌单</span>
+        <div class="nav-label-acts">
+          <button type="button" class="nav-mini-btn" id="newPlaylistBtn" title="新建歌单" aria-label="新建歌单">
+            <svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button type="button" class="nav-mini-btn" id="importPlaylistBtn" title="导入歌单链接" aria-label="导入歌单链接">
+            <svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="playlist-nav" id="playlistNav"></div>
     </div>
   </div>
+
+  <div class="sidebar-foot">
+    <button type="button" class="import-cta" id="importCtaBtn">
+      <svg viewBox="0 0 24 24" width="14" height="14"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <span>导入歌单链接</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Top bar -->
+<header class="topbar">
+  <button type="button" class="nav-toggle" id="navToggle" title="收起/展开侧边栏" aria-label="侧边栏">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
 
   <form class="search" id="searchForm" autocomplete="off">
     <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -30,13 +86,72 @@
   </form>
 </header>
 
-<div class="sourcebar">
+<!-- Source selector (shown in search view) -->
+<div class="sourcebar" id="sourcebar">
   <span class="sourcebar-label">音乐源</span>
   <div class="chips" id="chips"></div>
+  <button type="button" class="chip-all" id="selectAllSources" title="切换全选音乐源">全选</button>
   <span class="sourcebar-hint" id="searchStatus"></span>
 </div>
 
-<main class="results-wrap">
+<!-- Main scrolling track list / playlist view -->
+<main class="results-wrap" id="resultsWrap">
+  <!-- Local library: header + album grid (the grid becomes a list of rows when the filter is used) -->
+  <section class="lib-head" id="libHead" hidden>
+    <div class="lib-head-row">
+      <div class="lib-head-text">
+        <div class="vh-badge">我的音乐</div>
+        <h2 class="lib-title">本地音乐</h2>
+        <div class="vh-sub" id="libSub">正在扫描音乐文件夹…</div>
+      </div>
+      <div class="vh-acts">
+        <button type="button" class="btn-primary" id="libPlayAll">
+          <svg viewBox="0 0 24 24" width="15" height="15"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          播放全部
+        </button>
+        <button type="button" class="btn-ghost" id="libShuffle">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m18 2 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m18 14 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          随机播放
+        </button>
+        <button type="button" class="btn-ghost" id="libRefresh" title="重新扫描音乐文件夹">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M21 12a9 9 0 11-2.6-6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M21 3v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          刷新
+        </button>
+      </div>
+    </div>
+    <div class="lib-tools">
+      <label class="lib-filter">
+        <svg viewBox="0 0 24 24" width="15" height="15"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="libFilter" type="text" placeholder="筛选歌曲、歌手或专辑…" autocomplete="off" spellcheck="false">
+      </label>
+      <span class="lib-path" id="libPath">
+        <svg viewBox="0 0 24 24" width="12" height="12"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span id="libPathText"></span>
+      </span>
+    </div>
+  </section>
+  <div class="lib-grid" id="libGrid" hidden></div>
+
+  <!-- Playlist hero (shown in liked / custom playlist / library album view) -->
+  <section class="view-head" id="viewHead" hidden>
+    <div class="vh-cover" id="vhCover"><span class="vh-cover-fallback">♪</span></div>
+    <div class="vh-info">
+      <button type="button" class="vh-back" id="vhBack" hidden>‹ 本地音乐</button>
+      <div class="vh-badge" id="vhBadge">我的音乐</div>
+      <h2 class="vh-title" id="vhTitle">我喜欢</h2>
+      <div class="vh-sub" id="vhSub">共 0 首歌曲</div>
+      <div class="vh-acts">
+        <button type="button" class="btn-primary" id="vhPlayAll">
+          <svg viewBox="0 0 24 24" width="15" height="15"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          播放全部
+        </button>
+        <button type="button" class="btn-ghost" id="vhQueueAll">＋ 加入队列</button>
+        <button type="button" class="btn-ghost" id="vhRename" hidden>重命名</button>
+        <button type="button" class="btn-ghost danger" id="vhDelete" hidden>删除歌单</button>
+      </div>
+    </div>
+  </section>
+
   <div class="results-head" id="resultsHead" hidden>
     <span class="col col-cover"></span>
     <span class="col col-title">曲目</span>
@@ -44,69 +159,179 @@
     <span class="col col-dur">时长</span>
     <span class="col col-size">大小</span>
     <span class="col col-src">来源</span>
-    <span class="col col-act"></span>
+    <span class="col col-act">操作</span>
   </div>
   <ul class="results" id="results"></ul>
 
+  <!-- Infinite scroll footer (search view only) -->
+  <div class="load-more" id="loadMore" hidden>
+    <div id="loadSentinel" class="load-sentinel"></div>
+    <button type="button" class="load-more-btn" id="loadMoreBtn" hidden>加载更多</button>
+    <div class="load-more-state" id="loadMoreState"></div>
+  </div>
+
+  <!-- Empty state -->
   <div class="placeholder" id="placeholder">
     <div class="placeholder-viz">
       <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
-    <h2>从一句歌词开始</h2>
-    <p>输入关键词，结果会随搜索逐条浮现 —— 不必等待整页加载。</p>
+    <h2 id="placeholderTitle">从一句歌词开始</h2>
+    <p id="placeholderDesc">输入关键词，结果会随搜索逐条浮现，滚动到底部会自动加载下一页。</p>
+    <div class="ph-acts"><button type="button" class="btn-primary" id="phAction" hidden>去搜索</button></div>
+    <div class="hot-search" id="hotSearch">
+      <span class="hot-label">热门搜索</span>
+      <button type="button" class="hot-tag" data-q="周杰伦">周杰伦</button>
+      <button type="button" class="hot-tag" data-q="张国荣">张国荣</button>
+      <button type="button" class="hot-tag" data-q="七里香">七里香</button>
+      <button type="button" class="hot-tag" data-q="告白气球">告白气球</button>
+      <button type="button" class="hot-tag" data-q="海阔天空">海阔天空</button>
+      <button type="button" class="hot-tag" data-q="起风了">起风了</button>
+    </div>
   </div>
 </main>
 
-<!-- Lyrics panel -->
-<aside class="lyrics-panel" id="lyricsPanel">
-  <div class="lyrics-head">
-    <span>歌词</span>
-    <button id="lyricsClose" aria-label="关闭歌词">✕</button>
+<!-- Right side panel: Lyrics + Play Queue tabs -->
+<aside class="side-panel" id="sidePanel">
+  <div class="side-head">
+    <div class="side-tabs" role="tablist">
+      <button type="button" class="side-tab active" data-tab="lyrics" id="tabLyrics" role="tab">歌词</button>
+      <button type="button" class="side-tab" data-tab="queue" id="tabQueue" role="tab">播放队列 <span class="tab-count" id="tabQueueCount">0</span></button>
+    </div>
+    <button type="button" class="side-close" id="sideClose" aria-label="关闭侧栏">✕</button>
   </div>
-  <div class="lyrics-scroll" id="lyricsScroll"></div>
+
+  <div class="side-pane" id="paneLyrics">
+    <div class="lyrics-scroll" id="lyricsScroll">
+      <div class="empty">播放歌曲以查看歌词</div>
+    </div>
+  </div>
+
+  <div class="side-pane" id="paneQueue" hidden>
+    <div class="queue-bar">
+      <span id="queueSummary">共 0 首</span>
+      <button type="button" class="queue-clear" id="queueClear">清空队列</button>
+    </div>
+    <ul class="queue-list" id="queueList"></ul>
+  </div>
 </aside>
 
 <!-- Downloads drawer -->
 <aside class="dl-drawer" id="dlDrawer">
   <div class="dl-head">
     <span>下载</span>
-    <button id="dlClose" aria-label="关闭下载面板">✕</button>
+    <button type="button" id="dlClose" aria-label="关闭下载面板">✕</button>
   </div>
   <ul class="dl-list" id="dlList"></ul>
 </aside>
 
-<!-- Now playing bar -->
+<!-- Floating collect-to-playlist popover -->
+<div class="collect-menu" id="collectMenu" hidden></div>
+
+<!-- Modals: New/Rename Playlist, Import Playlist, Confirm -->
+<div class="modal-backdrop" id="playlistModal" hidden>
+  <form class="modal" id="playlistModalForm" autocomplete="off">
+    <div class="modal-head">
+      <h3 id="playlistModalTitle">新建歌单</h3>
+      <button type="button" class="modal-close" data-close="playlistModal" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="text" class="modal-input" id="playlistNameInput" placeholder="输入歌单名称，例如：深夜循环" maxlength="40" required>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn-ghost" data-close="playlistModal">取消</button>
+      <button type="submit" class="btn-primary" id="playlistModalSubmit">创建</button>
+    </div>
+  </form>
+</div>
+
+<div class="modal-backdrop" id="importModal" hidden>
+  <form class="modal" id="importModalForm" autocomplete="off">
+    <div class="modal-head">
+      <h3>导入歌单链接</h3>
+      <button type="button" class="modal-close" data-close="importModal" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-hint">直接粘贴分享链接或整段分享文案，支持网易云音乐、QQ音乐、酷我音乐、咪咕音乐。</p>
+      <input type="text" class="modal-input" id="importUrlInput" placeholder="https://music.163.com/#/playlist?id=…" required>
+      <div class="import-prog" id="importProg" hidden>
+        <div class="import-bar"><i id="importBarFill"></i></div>
+        <div class="import-stat">
+          <span id="importStatText">准备解析…</span>
+          <span id="importStatCount"></span>
+        </div>
+      </div>
+      <div class="import-err" id="importErr" hidden></div>
+      <div class="import-done" id="importDone" hidden></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn-ghost" data-close="importModal" id="importCancelBtn">关闭</button>
+      <button type="submit" class="btn-primary" id="importSubmitBtn">开始导入</button>
+    </div>
+  </form>
+</div>
+
+<div class="modal-backdrop" id="confirmModal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="confirmTitle">确认操作</h3>
+      <button type="button" class="modal-close" data-close="confirmModal" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-hint" id="confirmMessage"></p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn-ghost" data-close="confirmModal">取消</button>
+      <button type="button" class="btn-primary danger" id="confirmOkBtn">确认删除</button>
+    </div>
+  </div>
+</div>
+
+<!-- Now playing bar (QQ-music style: full-width progress on top edge) -->
 <footer class="player" id="player" data-empty="true">
-  <div class="np-meta">
-    <div class="np-cover" id="npCover"><div class="np-cover-fallback">♪</div></div>
-    <div class="np-text">
-      <div class="np-title" id="npTitle">未在播放</div>
-      <div class="np-artist" id="npArtist">选择一首歌开始</div>
-    </div>
-    <button class="np-lyric-btn" id="lyricsToggle" title="歌词">词</button>
+  <div class="np-progress">
+    <span class="time" id="curTime">0:00</span>
+    <div class="seek-track" id="seekTrack"><div class="seek-fill" id="seekFill"></div><div class="seek-knob" id="seekKnob"></div></div>
+    <span class="time" id="durTime">0:00</span>
   </div>
 
-  <div class="np-center">
-    <div class="transport">
-      <button id="prevBtn" class="t-btn" aria-label="上一首"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 5v14M19 5L9 12l10 7z" fill="currentColor"/></svg></button>
-      <button id="playBtn" class="t-btn play" aria-label="播放/暂停">
-        <svg class="ic-play" viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-        <svg class="ic-pause" viewBox="0 0 24 24" width="22" height="22" hidden><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+  <div class="np-inner">
+    <div class="np-meta">
+      <div class="np-cover" id="npCover"><div class="np-cover-fallback">♪</div></div>
+      <div class="np-text">
+        <div class="np-title" id="npTitle">未在播放</div>
+        <div class="np-artist" id="npArtist">选择一首歌开始</div>
+      </div>
+      <button type="button" class="np-like-btn" id="npLikeBtn" title="喜欢" aria-label="喜欢当前歌曲">
+        <svg viewBox="0 0 24 24" width="17" height="17"><path d="M12 20.4l-1.35-1.23C5.4 14.36 2 11.28 2 7.5 2 4.42 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.42 22 7.5c0 3.78-3.4 6.86-8.65 11.68L12 20.4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
       </button>
-      <button id="nextBtn" class="t-btn" aria-label="下一首"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M17 5v14M5 5l10 7L5 19z" fill="currentColor"/></svg></button>
     </div>
-    <div class="seek">
-      <span class="time" id="curTime">0:00</span>
-      <div class="seek-track" id="seekTrack"><div class="seek-fill" id="seekFill"></div><div class="seek-knob" id="seekKnob"></div></div>
-      <span class="time" id="durTime">0:00</span>
-    </div>
-  </div>
 
-  <div class="np-right">
-    <canvas class="viz" id="viz" width="220" height="44"></canvas>
-    <div class="vol">
-      <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/></svg>
-      <div class="vol-track" id="volTrack"><div class="vol-fill" id="volFill"></div></div>
+    <div class="np-center">
+      <div class="transport">
+        <button type="button" id="prevBtn" class="t-btn" aria-label="上一首"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 5v14M19 5L9 12l10 7z" fill="currentColor"/></svg></button>
+        <button type="button" id="playBtn" class="t-btn play" aria-label="播放/暂停">
+          <svg class="ic-play" viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          <svg class="ic-pause" viewBox="0 0 24 24" width="22" height="22"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+        </button>
+        <button type="button" id="nextBtn" class="t-btn" aria-label="下一首"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M17 5v14M5 5l10 7L5 19z" fill="currentColor"/></svg></button>
+        <button type="button" id="modeBtn" class="t-btn mode" aria-label="播放模式"></button>
+      </div>
+    </div>
+
+    <div class="np-right">
+      <canvas class="viz" id="viz" width="150" height="36"></canvas>
+      <div class="vol">
+        <button type="button" id="muteBtn" class="vol-btn" title="静音">
+          <svg class="ic-vol" viewBox="0 0 24 24" width="18" height="18"><path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="ic-muted" viewBox="0 0 24 24" width="18" height="18"><path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <div class="vol-track" id="volTrack"><div class="vol-fill" id="volFill"></div></div>
+      </div>
+      <button type="button" class="np-tool-btn np-lyric-btn" id="lyricsToggle" title="歌词">词</button>
+      <button type="button" class="np-tool-btn np-queue-btn" id="queueToggle" title="播放队列">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 6h12M4 12h12M4 18h8M17 15l4 2.5L17 20v-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="q-badge" id="queueCount">0</span>
+      </button>
     </div>
   </div>
 </footer>

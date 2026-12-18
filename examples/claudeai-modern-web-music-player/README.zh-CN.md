@@ -31,6 +31,16 @@ python app.py
 
 可用 `PORT=8080 python app.py` 指定端口。下载的文件保存在 `downloads/<源>/` 下。
 
+### 原生 Mac App
+
+不想开浏览器的话，[`../soundtrack-macos`](../soundtrack-macos) 里有一个 SwiftUI 写的原生播放器「声轨」：
+它自己启动这个 `app.py` 作为音乐服务，提供多源搜索（搜索历史）、队列、歌词窗口（原文 + 译文）和桌面歌词、
+我喜欢 / 最近播放 / 歌单、本地音乐（专辑 / 歌曲 / 歌手）、下载、定时停止、媒体键、控制中心和 Dock 菜单。
+
+```bash
+cd ../soundtrack-macos && ./build.sh --install   # 安装到 ~/Applications/声轨.app
+```
+
 > ⚠️ 需要能正常访问各音乐平台的网络环境。本工具仅供学习研究，请尊重版权与各平台条款。
 
 ## 使用
@@ -40,15 +50,16 @@ python app.py
 - 每行：▷ 播放，⭳ 下载。双击行也可播放。
 - 底部播放条：上一首 / 播放暂停 / 下一首、进度拖动、音量、实时频谱。
 - 「词」按钮打开同步歌词面板；右下角按钮打开下载列表。
+- 侧边栏「本地音乐」：列出 `musicdl_outputs/`（musicdl 默认的下载目录，在仓库根目录）和本播放器下载到 `downloads/` 的歌，一个文件夹算一张专辑。能播放、看歌词（同名 `.lrc`）、加入队列 / 我喜欢 / 歌单，和在线的歌曲一样。自己的歌按「歌手 / 专辑」放进文件夹再点「刷新」就会出现；想指向别的文件夹：`SOUNDTRACK_LIBRARY=/你的/音乐文件夹 python app.py`。浏览器能解码的格式都能播（MP3 / FLAC / WAV / M4A / AAC / OGG），APE、WMA 会被标成不可播放。
 - 快捷键：空格播放/暂停，`Alt+←/→` 上一首/下一首。
 
 ## 结构
 
 ```
-app.py             Flask 后端：流式搜索(SSE) / 音频代理(Range) / 封面代理 / 下载进度(SSE)
+app.py             Flask 后端：流式搜索(SSE) / 音频代理(Range) / 封面代理 / 下载进度(SSE) / 本地音乐库
 static/index.html  界面结构
 static/style.css   视觉样式（深色"录音棚"主题）
-static/app.js      前端逻辑：流式渲染 / Web Audio 频谱 / 同步歌词 / 下载
+static/app.js      前端逻辑：流式渲染 / Web Audio 频谱 / 同步歌词 / 下载 / 本地音乐
 ```
 
 ## 调整
@@ -58,6 +69,7 @@ static/app.js      前端逻辑：流式渲染 / Web Audio 频谱 / 同步歌词
 - `SUPPORTED_SOURCES` —— 增删音乐源、改默认开关。
 - `SEARCH_SIZE_PER_SOURCE` —— 每个源尝试解析的歌曲数（越大越慢）。
 - `PER_SOURCE_TIMEOUT` —— 单源超时秒数。
+- 环境变量 `SOUNDTRACK_LIBRARY` —— 本地音乐所在的文件夹（默认是仓库根目录的 `musicdl_outputs`）。
 
 如需会员音质，可在 `ClientManager._build()` 里给对应源加 `default_search_cookies`，用法同 musicdl 官方文档。
 

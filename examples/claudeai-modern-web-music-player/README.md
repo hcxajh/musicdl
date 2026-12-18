@@ -29,6 +29,17 @@ python app.py
 
 Use `PORT=8080 python app.py` to pick a different port. Downloaded files are saved under `downloads/<source>/`.
 
+### Native Mac app
+
+If you would rather not keep a browser tab open, [`../soundtrack-macos`](../soundtrack-macos) is a native SwiftUI player
+("Soundtrack") that starts this very `app.py` as its music service: multi-source search with search history, a queue,
+a lyrics window with translations plus floating desktop lyrics, liked songs / recently played / playlists, the local
+library by album / song / artist, downloads, a sleep timer, media keys, Control Center and a Dock menu.
+
+```bash
+cd ../soundtrack-macos && ./build.sh --install   # installs ~/Applications/声轨.app
+```
+
 > ⚠️ You need a network environment that can reach the music platforms. For learning and research only — please respect copyright and each platform's terms of service.
 
 ## Usage
@@ -38,15 +49,16 @@ Use `PORT=8080 python app.py` to pick a different port. Downloaded files are sav
 - Each row: ▷ play, ⭳ download. Double-clicking a row also plays it.
 - Bottom player bar: previous / play-pause / next, seek, volume, live spectrum.
 - The "词" button opens the synced lyrics panel; the button in the bottom-right opens the downloads list.
+- "本地音乐" (local music) in the sidebar lists the songs under `musicdl_outputs/` (musicdl's default download folder, at the repository root) and the ones this player saved to `downloads/`; one folder counts as one album. They play, show lyrics (a `.lrc` file of the same name) and join the queue / liked / playlists like online tracks. Drop your own songs into the folder as "artist / album", click refresh, and they show up; to point at another folder: `SOUNDTRACK_LIBRARY=/path/to/music python app.py`. Whatever the browser can decode plays (MP3 / FLAC / WAV / M4A / AAC / OGG); APE and WMA are marked unplayable.
 - Shortcuts: `Space` to play/pause, `Alt+←/→` for previous/next track.
 
 ## Structure
 
 ```
-app.py             Flask backend: streaming search (SSE) / audio proxy (Range) / cover proxy / download progress (SSE)
+app.py             Flask backend: streaming search (SSE) / audio proxy (Range) / cover proxy / download progress (SSE) / local library
 static/index.html  UI markup
 static/style.css   Visual styling (dark "recording-studio" theme)
-static/app.js      Frontend logic: streaming render / Web Audio spectrum / synced lyrics / downloads
+static/app.js      Frontend logic: streaming render / Web Audio spectrum / synced lyrics / downloads / local library
 ```
 
 ## Configuration
@@ -56,6 +68,7 @@ Constants at the top of `app.py`:
 - `SUPPORTED_SOURCES` — add or remove music sources, change which are on by default.
 - `SEARCH_SIZE_PER_SOURCE` — how many tracks to resolve per source (larger = slower).
 - `PER_SOURCE_TIMEOUT` — per-source timeout in seconds.
+- Environment variable `SOUNDTRACK_LIBRARY` — the folder holding the local music (default: `musicdl_outputs` at the repository root).
 
 For member-quality audio, pass `default_search_cookies` to the relevant source inside `ClientManager._build()`, following the official musicdl docs.
 
